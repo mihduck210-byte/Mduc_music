@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/static/manifest.json"><link rel="stylesheet" href="/static/css/style.css"><title>Mduc Music</title></head>
+<body><header><h2>Xin chao {{ username }}</h2><a href="/logout">Dang xuat</a></header>
+<div class="box"><h3>Them nhac yeu thich</h3>
+<form method="POST" action="/add"><input name="title" placeholder="Ten bai hat" required><input name="url" placeholder="Dan link file .mp3 vao day" required><button>Luu vao playlist</button></form></div>
+<div><h3>Playlist cua ban</h3>
+{% for s in songs %}<div class="song" onclick="playSong('{{ s.url }}','{{ s.title }}')"><span>{{ s.title }}</span><a href="/delete/{{ s.id }}">Xoa</a></div>{% endfor %}
+</div>
+<div class="player"><p id="now">Chua chon bai nao</p><audio id="audio" controls></audio></div>
+<script src="/static/js/script.js"></script></body></html>
