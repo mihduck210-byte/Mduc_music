@@ -56,5 +56,6 @@ def delete(id):
     c=db(); c.execute("DELETE FROM songs WHERE id=? AND user_id=?",(id,session.get("user_id"))); c.commit()
     return redirect(url_for("index"))
 
+init_db()
 if __name__ == "__main__":
-    init_db(); import os; app.run(host="0.0.0.0", port=int(os.environ.get("PORT",5000)))
+    import os; app.run(host="0.0.0.0", port=int(os.environ.get("PORT",5000)))
